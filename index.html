@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040B1A" />
+  <title>Merry Christmas from D-VIVID Consultant | Study Abroad Enquiry 2027</title>
+  <meta name="description" content="Warm Christmas & New Year wishes from D-VIVID Consultant. Enquire now for study abroad guidance to USA, Canada, UK, Australia, New Zealand, Dubai, Malaysia & Europe (EU)." />
+  <meta property="og:title" content="Merry Christmas from D-VIVID Consultant | Study Abroad Enquiry" />
+  <meta property="og:description" content="Celebrate the season and launch your 2027 global education journey across USA, Canada, UK, Australia, New Zealand, Dubai, Malaysia & EU." />
+  <link rel="icon" type="image/png" href="assets/dvivid-logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Thin Glowing Festive Top Bar -->
+  <div class="festive-stripe" aria-hidden="true"></div>
+
+  <!-- Sticky Dark Glass Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="D-VIVID Consultant Home">
+        <span class="logo-plate">
+          <img src="assets/dvivid-logo.png" alt="D-VIVID Consultant — Career Guidance, Abroad Study, Psychometric Testing" class="brand-logo" width="176" height="57" />
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#destinations">Destinations</a>
+        <a href="#wishes">Holiday Wish</a>
+        <a href="#services">Services</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#enquiry-form" class="btn btn-primary btn-sm btn-shimmer">
+          <span>Enquire Now</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO: STARRY NIGHT + FLYING SANTA CAR ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Twinkling Stars + Falling Snow Canvas -->
+      <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+      <!-- Live Real-Time Golden Glitter Trail Canvas (follows rear end of Santa sleigh) -->
+      <canvas id="glitter-canvas" class="glitter-canvas" aria-hidden="true"></canvas>
+
+      <!-- Ambient Aurora & Moon Glow -->
+      <div class="aurora aurora-blue" aria-hidden="true"></div>
+      <div class="aurora aurora-red" aria-hidden="true"></div>
+      <div class="aurora aurora-gold" aria-hidden="true"></div>
+
+      <!-- Full Glowing Christmas Moon -->
+      <div class="night-moon" id="night-moon" role="button" tabindex="0" aria-label="Tap the moon for Christmas stardust" title="Tap for Christmas stardust!">
+        <div class="moon-halo"></div>
+        <div class="moon-disc">
+          <span class="crater crater-1"></span>
+          <span class="crater crater-2"></span>
+          <span class="crater crater-3"></span>
+        </div>
+      </div>
+
+      <!-- FLYING SANTA SLEIGH & REINDEER (with Golden Glitter Trail at Rear End) -->
+      <div class="santa-flight-lane" aria-hidden="true">
+        <div class="santa-car-runner" id="santa-car-runner">
+          <div class="santa-car-bob">
+            <!-- Anchored Golden Glitter Glow Right Behind the Sleigh's Rear Runners & Gifts -->
+            <div class="sleigh-glitter-anchor" id="sleigh-glitter-anchor">
+              <span class="glitter-haze"></span>
+              <span class="glitter-stream stream-a"></span>
+              <span class="glitter-stream stream-b"></span>
+              <span class="spark g1">✦</span>
+              <span class="spark g2">•</span>
+              <span class="spark g3">✧</span>
+              <span class="spark g4">✦</span>
+              <span class="spark g5">•</span>
+              <span class="spark g6">★</span>
+            </div>
+
+            <!-- High-Resolution Transparent Santa Sleigh + 4 Reindeer -->
+            <img
+              src="assets/santa-sleigh.png"
+              alt=""
+              class="santa-sleigh-img"
+              width="1100"
+              height="550"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Main Content -->
+      <div class="container hero-grid">
+        <!-- Left: Merry Christmas Wish -->
+        <div class="hero-copy reveal">
+          <div class="season-badge">
+            <span class="pulse-star" aria-hidden="true">✦</span>
+            <span>Season's Greetings &bull; Christmas 2026</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Merry Christmas <br />
+            <span class="hero-title-accent">Fly Toward Your</span> <br />
+            Global Dream
+          </h1>
+
+          <p class="hero-lead">
+            Warm festive wishes from <strong>D-VIVID Consultant</strong>. As Santa takes off across the winter sky, let’s launch your <strong>2027 Study Abroad</strong> journey with trusted guidance across 8 leading destinations.
+          </p>
+
+          <!-- Interactive Country Quick-Select Chips -->
+          <div class="hero-country-wrap">
+            <span class="micro-label">Tap to add preferred destination(s):</span>
+            <div class="hero-countries" aria-label="Study abroad destinations">
+              <button type="button" class="hero-country-chip" data-country="USA">USA</button>
+              <button type="button" class="hero-country-chip" data-country="Canada">Canada</button>
+              <button type="button" class="hero-country-chip" data-country="UK">UK</button>
+              <button type="button" class="hero-country-chip" data-country="Australia">Australia</button>
+              <button type="button" class="hero-country-chip" data-country="New Zealand">New Zealand</button>
+              <button type="button" class="hero-country-chip" data-country="Dubai">Dubai</button>
+              <button type="button" class="hero-country-chip" data-country="Malaysia">Malaysia</button>
+              <button type="button" class="hero-country-chip" data-country="EU">EU</button>
+            </div>
+          </div>
+
+          <!-- Core Pillars from Logo Tagline -->
+          <ul class="hero-pillars">
+            <li><span class="pillar-dot" aria-hidden="true"></span>Career Guidance</li>
+            <li><span class="pillar-dot" aria-hidden="true"></span>Abroad Study</li>
+            <li><span class="pillar-dot" aria-hidden="true"></span>Psychometric Testing</li>
+          </ul>
+        </div>
+
+        <!-- Right: Boarding-Pass Style Study Abroad Enquiry Form -->
+        <div class="form-column reveal" id="enquiry-form">
+          <div class="enquiry-card boarding-card">
+            <!-- Corner Glow Highlights -->
+            <div class="card-top-bar" aria-hidden="true"></div>
+            <div class="ticket-notch ticket-notch-left" aria-hidden="true"></div>
+            <div class="ticket-notch ticket-notch-right" aria-hidden="true"></div>
+
+            <!-- Form View -->
+            <div id="form-wrapper">
+              <div class="card-header">
+                <div class="card-header-top">
+                  <span class="card-kicker">
+                    <span class="kicker-dot" aria-hidden="true"></span>
+                    Holiday Boarding Pass &bull; Free Counselling
+                  </span>
+                  <span class="pass-code" aria-hidden="true">2027</span>
+                </div>
+                <h2 class="card-title">Study Abroad Enquiry</h2>
+                <p class="card-subtitle">Reserve your free guidance session for USA, Canada, UK, Australia, New Zealand, Dubai, Malaysia &amp; EU.</p>
+              </div>
+
+              <form id="lead-form" novalidate>
+                <!-- Anti-spam honeypot -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="website">Website</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="fullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Patel" autocomplete="name" required />
+                    <span class="field-error" id="err-fullName"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required />
+                    <span class="field-error" id="err-phone"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="email">Email Address <span class="req">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                    <span class="field-error" id="err-email"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="city">Current City <span class="req">*</span></label>
+                    <input type="text" id="city" name="city" placeholder="e.g. Ahmedabad" autocomplete="address-level2" required />
+                    <span class="field-error" id="err-city"></span>
+                  </div>
+                </div>
+
+                <!-- Interactive Country Multi-Select Grid -->
+                <div class="form-group country-field">
+                  <div class="label-row">
+                    <label>Preferred Destination(s) <span class="req">*</span></label>
+                    <span class="selected-count" id="country-count">0 selected</span>
+                  </div>
+                  <div class="country-picker" id="country-picker" role="group" aria-label="Choose one or more preferred countries">
+                    <!-- Rendered by script.js -->
+                  </div>
+                  <span class="field-error" id="err-countries"></span>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="qualification">Highest Qualification <span class="req">*</span></label>
+                    <select id="qualification" name="qualification" required>
+                      <option value="">Select qualification</option>
+                      <option value="12th / High School">12th / High School</option>
+                      <option value="Diploma">Diploma</option>
+                      <option value="Bachelor's Degree">Bachelor's Degree</option>
+                      <option value="Master's Degree">Master's Degree</option>
+                      <option value="Working Professional">Working Professional</option>
+                    </select>
+                    <span class="field-error" id="err-qualification"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="intake">Planned Intake <span class="req">*</span></label>
+                    <select id="intake" name="intake" required>
+                      <option value="">Select intake</option>
+                      <option value="Jan / Feb / Mar 2027">Jan / Feb / Mar 2027</option>
+                      <option value="May / Jun 2027">May / Jun 2027</option>
+                      <option value="Aug / Sep 2027 (Fall)">Aug / Sep 2027 (Fall)</option>
+                      <option value="2028 or Exploring">2028 or Exploring</option>
+                    </select>
+                    <span class="field-error" id="err-intake"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Course / Study Goal <span class="opt">(Optional)</span></label>
+                  <textarea id="message" name="message" rows="2" placeholder="e.g. MS Data Science, MBA, UG Computer Science, Scholarships..."></textarea>
+                </div>
+
+                <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-shimmer" id="submit-btn">
+                  <span class="btn-label">Submit Enquiry &amp; Claim Guidance</span>
+                  <span class="btn-spinner" aria-hidden="true" hidden></span>
+                  <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+
+                <p class="form-note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>Private &amp; secure. Used solely by D-VIVID Consultant for your study abroad enquiry.</span>
+                </p>
+              </form>
+            </div>
+
+            <!-- Festive Confirmation Panel -->
+            <div id="success-panel" class="success-panel" hidden>
+              <div class="success-icon-wrap" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="success-title">Merry Christmas &amp; Thank You!</h3>
+              <p class="success-message" id="success-message"></p>
+              <div class="success-summary" id="success-summary"></div>
+              <p class="demo-banner" id="demo-banner" hidden>
+                <strong>Preview Mode:</strong> Paste your deployed Google Apps Script Web App URL into <code>config.js</code> to save live leads to your Google Sheet.
+              </p>
+              <button type="button" class="btn btn-outline btn-block" id="reset-form-btn">
+                Submit Another Enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snowy Pine Tree Forest Horizon Silhouette -->
+      <div class="winter-horizon" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 92 Q180 62 360 88 T720 80 T1080 90 T1440 72 L1440 120 L0 120 Z" fill="#061229" opacity="0.72"/>
+          <path d="M0 104 Q240 84 480 98 T960 92 T1440 96 L1440 120 L0 120 Z" fill="#040B1A"/>
+          <!-- Left Pine Cluster -->
+          <path d="M44 108 L60 54 L76 108 Z M82 108 L95 66 L108 108 Z M118 108 L138 42 L158 108 Z" fill="#040B1A"/>
+          <!-- Right Pine Cluster -->
+          <path d="M1268 108 L1288 46 L1308 108 Z M1320 108 L1335 64 L1350 108 Z M1364 108 L1382 52 L1400 108 Z" fill="#040B1A"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Seamless Scrolling Festive Ribbon -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✦ Merry Christmas 2026</span>
+        <span>USA</span>
+        <span>Canada</span>
+        <span>UK</span>
+        <span>Australia</span>
+        <span>New Zealand</span>
+        <span>Dubai</span>
+        <span>Malaysia</span>
+        <span>Europe (EU)</span>
+        <span>✦ Fly Toward 2027</span>
+        <span>✦ Merry Christmas 2026</span>
+        <span>USA</span>
+        <span>Canada</span>
+        <span>UK</span>
+        <span>Australia</span>
+        <span>New Zealand</span>
+        <span>Dubai</span>
+        <span>Malaysia</span>
+        <span>Europe (EU)</span>
+        <span>✦ Fly Toward 2027</span>
+      </div>
+    </div>
+
+    <!-- ==================== DESTINATIONS ==================== -->
+    <section class="section destinations-section" id="destinations" aria-labelledby="dest-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Global Flight Map</span>
+          <h2 id="dest-heading" class="section-title">8 Destinations. One Trusted Guide.</h2>
+          <p class="section-desc">Hover or tap any destination below to select it automatically in your enquiry pass and unlock tailored course &amp; visa guidance.</p>
+        </div>
+
+        <div class="destinations-grid" id="destinations-grid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOLIDAY WISH CARD ==================== -->
+    <section class="section wishes-section" id="wishes" aria-labelledby="wishes-heading">
+      <div class="container">
+        <div class="greeting-card spotlight-card reveal">
+          <div class="greeting-inner">
+            <div class="greeting-logo-wrap">
+              <img src="assets/dvivid-logo.png" alt="D-VIVID Consultant" class="greeting-logo" width="182" height="59" />
+            </div>
+
+            <span class="greeting-kicker">✦ A Holiday Wish from D-VIVID ✦</span>
+            <h2 id="wishes-heading" class="greeting-title">May Your New Year Soar Beyond Borders</h2>
+            <p class="greeting-text">
+              This Christmas, we celebrate every ambitious student and supportive family dreaming of a brighter global tomorrow. May the magic of the season bring clarity to your path, joy to your home, and unforgettable new horizons in 2027.
+            </p>
+            <div class="greeting-signoff">
+              <span class="gold-line"></span>
+              <span>Merry Christmas &bull; Team D-VIVID Consultant</span>
+              <span class="gold-line"></span>
+            </div>
+
+            <a href="#enquiry-form" class="btn btn-gold btn-shimmer">
+              <span>Launch Your 2027 Enquiry</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section class="section services-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">How We Guide You</span>
+          <h2 id="services-heading" class="section-title">Everything You Need to Take Off</h2>
+          <p class="section-desc">Built on D-VIVID’s three core pillars — helping you choose with confidence, apply smoothly, and land ready to thrive.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card spotlight-card reveal">
+            <div class="service-icon service-icon-blue" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <h3>Career Guidance</h3>
+            <p>Dedicated counselling that matches your academic background, strengths, and ambitions with the right course and destination.</p>
+          </article>
+
+          <article class="service-card service-card-featured spotlight-card reveal">
+            <div class="service-icon service-icon-red" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Abroad Study</h3>
+            <p>Complete guidance across USA, Canada, UK, Australia, New Zealand, Dubai, Malaysia &amp; EU — shortlisting, SOPs, applications, scholarships &amp; visas.</p>
+          </article>
+
+          <article class="service-card spotlight-card reveal">
+            <div class="service-icon service-icon-gold" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6.1-.6.4-1 1-1 1.7V18a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-1.2c0-.7-.4-1.3-1-1.7A7 7 0 0 1 5 9a7 7 0 0 1 7-7z"/><path d="M9 22h6"/></svg>
+            </div>
+            <h3>Psychometric Testing</h3>
+            <p>Scientific aptitude, interest, and personality assessments to remove guesswork and unlock the best career pathway for you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-plate logo-plate-footer">
+          <img src="assets/dvivid-logo.png" alt="D-VIVID Consultant" class="footer-logo" width="165" height="54" />
+        </div>
+        <p class="footer-tagline">Career Guidance &bull; Abroad Study &bull; Psychometric Testing</p>
+        <div class="footer-contact" id="footer-contact"></div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <ul class="footer-dest-list">
+          <li><a href="#enquiry-form" data-select-country="USA">USA</a></li>
+          <li><a href="#enquiry-form" data-select-country="Canada">Canada</a></li>
+          <li><a href="#enquiry-form" data-select-country="UK">UK</a></li>
+          <li><a href="#enquiry-form" data-select-country="Australia">Australia</a></li>
+          <li><a href="#enquiry-form" data-select-country="New Zealand">New Zealand</a></li>
+          <li><a href="#enquiry-form" data-select-country="Dubai">Dubai</a></li>
+          <li><a href="#enquiry-form" data-select-country="Malaysia">Malaysia</a></li>
+          <li><a href="#enquiry-form" data-select-country="EU">Europe (EU)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#enquiry-form">Study Abroad Enquiry</a></li>
+          <li><a href="#destinations">Explore Countries</a></li>
+          <li><a href="#wishes">Holiday Wishes</a></li>
+          <li><a href="#services">Our Services</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="year">2026</span> D-VIVID Consultant. All rights reserved.</p>
+        <p class="footer-wish">Merry Christmas &amp; Prosperous New Year 2027 ✦</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile App-Style Sticky Bottom Bar -->
+  <nav class="mobile-dock" aria-label="Quick mobile actions">
+    <a href="#destinations" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>Countries</span>
+    </a>
+    <a href="#enquiry-form" class="dock-item dock-cta">
+      <span>Enquire Now ✦</span>
+    </a>
+    <a href="#services" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>Services</span>
+    </a>
+  </nav>
+
+  <!-- Optional Floating WhatsApp CTA (shown only if whatsappNumber is set in config.js) -->
+  <a id="whatsapp-fab" class="whatsapp-fab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat with D-VIVID Consultant on WhatsApp" hidden>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.49-8.43zM12.06 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.3c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c-.01 5.46-4.45 9.89-9.95 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
