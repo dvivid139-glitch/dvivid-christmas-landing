@@ -905,6 +905,36 @@ label {
   border: 1px solid rgba(245, 217, 123, 0.25);
   padding: 0.14rem 0.55rem;
   border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.selected-count.is-max {
+  background: rgba(226, 0, 17, 0.22);
+  border-color: rgba(255, 110, 120, 0.6);
+  color: #FFE4E6;
+}
+
+.country-pill.is-maxed,
+.hero-country-chip.is-maxed {
+  opacity: 0.48;
+  filter: saturate(0.55);
+}
+
+.country-pill.is-maxed:hover,
+.hero-country-chip.is-maxed:hover {
+  opacity: 0.72;
+  border-color: rgba(255, 110, 120, 0.5);
+}
+
+.limit-shake {
+  animation: limitShake 0.36s ease;
+}
+
+@keyframes limitShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  48% { transform: translateX(5px); }
+  74% { transform: translateX(-3px); }
 }
 
 input[type="text"],

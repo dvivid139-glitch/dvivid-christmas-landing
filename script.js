@@ -163,7 +163,9 @@
     }
   ];
 
+  const MAX_COUNTRIES = 3;
   const selectedCountries = new Set();
+  let limitWarningTimer = null;
 
   // DOM References
   const countryPicker = document.getElementById("country-picker");
@@ -229,6 +231,11 @@
     destinationsGrid.querySelectorAll("[data-pick-country]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         const countryId = btn.dataset.pickCountry;
+        if (!selectedCountries.has(countryId) && selectedCountries.size >= MAX_COUNTRIES) {
+          showLimitWarning();
+          scrollToForm();
+          return;
+        }
         selectedCountries.add(countryId);
         syncCountryUI();
         clearFieldError("countries");
@@ -241,30 +248,62 @@
     observeReveals();
   }
 
+  function showLimitWarning() {
+    setFieldError("countries", `Maximum ${MAX_COUNTRIES} destinations allowed. Unselect one to choose another.`);
+    if (countryPicker) {
+      countryPicker.classList.remove("limit-shake");
+      void countryPicker.offsetWidth;
+      countryPicker.classList.add("limit-shake");
+    }
+    if (countryCount) {
+      countryCount.classList.remove("limit-shake");
+      void countryCount.offsetWidth;
+      countryCount.classList.add("limit-shake");
+    }
+    clearTimeout(limitWarningTimer);
+    limitWarningTimer = setTimeout(() => {
+      if (selectedCountries.size > 0 && selectedCountries.size <= MAX_COUNTRIES) {
+        clearFieldError("countries");
+      }
+    }, 3200);
+  }
+
   function toggleCountry(countryId) {
     if (selectedCountries.has(countryId)) {
       selectedCountries.delete(countryId);
+      clearFieldError("countries");
     } else {
+      if (selectedCountries.size >= MAX_COUNTRIES) {
+        showLimitWarning();
+        return;
+      }
       selectedCountries.add(countryId);
+      clearFieldError("countries");
     }
     syncCountryUI();
-    if (selectedCountries.size > 0) clearFieldError("countries");
   }
 
   function syncCountryUI() {
     const count = selectedCountries.size;
+    const isMax = count >= MAX_COUNTRIES;
     if (countryCount) {
-      countryCount.textContent = count === 0 ? "0 selected" : `${count} selected`;
+      countryCount.textContent = isMax
+        ? `${count} / ${MAX_COUNTRIES} (max)`
+        : `${count} / ${MAX_COUNTRIES} selected`;
+      countryCount.classList.toggle("is-max", isMax);
     }
 
     document.querySelectorAll(".country-pill").forEach((btn) => {
       const active = selectedCountries.has(btn.dataset.country);
       btn.classList.toggle("is-selected", active);
+      btn.classList.toggle("is-maxed", isMax && !active);
       btn.setAttribute("aria-pressed", String(active));
     });
 
     heroChips.forEach((chip) => {
-      chip.classList.toggle("is-selected", selectedCountries.has(chip.dataset.country));
+      const active = selectedCountries.has(chip.dataset.country);
+      chip.classList.toggle("is-selected", active);
+      chip.classList.toggle("is-maxed", isMax && !active);
     });
 
     document.querySelectorAll(".dest-card").forEach((card) => {
@@ -275,7 +314,9 @@
       if (actionBtn) {
         actionBtn.innerHTML = active
           ? "Selected &#10003; &nbsp;Go to Form"
-          : "Select &amp; Enquire &rarr;";
+          : isMax
+            ? "Max 3 Selected"
+            : "Select &amp; Enquire &rarr;";
       }
     });
   }
@@ -296,8 +337,10 @@
 
   heroChips.forEach((chip) => {
     chip.addEventListener("click", (e) => {
-      toggleCountry(chip.dataset.country);
-      if (selectedCountries.has(chip.dataset.country)) {
+      const id = chip.dataset.country;
+      const wasSelected = selectedCountries.has(id);
+      toggleCountry(id);
+      if (!wasSelected && selectedCountries.has(id)) {
         spawnStarBurst(e.clientX, e.clientY, 6);
       }
     });
@@ -306,7 +349,13 @@
   footerCountryLinks.forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      selectedCountries.add(link.dataset.selectCountry);
+      const id = link.dataset.selectCountry;
+      if (!selectedCountries.has(id) && selectedCountries.size >= MAX_COUNTRIES) {
+        showLimitWarning();
+        scrollToForm();
+        return;
+      }
+      selectedCountries.add(id);
       syncCountryUI();
       clearFieldError("countries");
       scrollToForm();
@@ -493,6 +542,9 @@
 
     if (selectedCountries.size === 0) {
       setFieldError("countries", "Please select at least one destination.");
+      valid = false;
+    } else if (selectedCountries.size > MAX_COUNTRIES) {
+      setFieldError("countries", `Please select no more than ${MAX_COUNTRIES} destinations.`);
       valid = false;
     }
 
