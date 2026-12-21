@@ -19,8 +19,8 @@ window.DVIVID_CONFIG = {
 
   // Optional contact details shown in the header/footer if filled in
   // Leave blank ("") to keep them hidden.
-  contactPhone: "",
+  contactPhone: "+91 75750 20920",
   contactEmail: "",
   websiteUrl: "",
-  whatsappNumber: "" // Digits only with country code, e.g. "919876543210"
+  whatsappNumber: "917575020920" // Digits only with country code, e.g. "919876543210"
 };
