@@ -13,7 +13,7 @@
   height: 100%;
   pointer-events: none;
   overflow: hidden;
-  z-index: 35; /* Above page content, below sticky header (40), mobile dock (48), and WhatsApp FAB (50) */
+  z-index: 1; /* Flies IN THE BACKGROUND behind hero text, form, cards & layout (above dark sky canvas) */
   background: transparent;
 }
 
