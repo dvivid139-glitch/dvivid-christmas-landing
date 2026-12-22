@@ -1,0 +1,105 @@
+/* =====================================================================
+   Standalone Transparent Flying Santa Overlay
+   - Position fixed, transparent background, pointer-events: none
+   - Zero impact on existing page background, layout, fonts, or content
+   - Desktop width: 340px (300-380px) | Mobile width: 160px (140-180px)
+   - GPU-accelerated transforms & zero horizontal overflow
+   ===================================================================== */
+
+.santa-overlay-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 35; /* Above page content, below sticky header (40), mobile dock (48), and WhatsApp FAB (50) */
+  background: transparent;
+}
+
+.santa-overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  background: transparent;
+}
+
+.santa-overlay-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px; /* Desktop target: 300-380px */
+  transform: translate3d(-1000px, -1000px, 0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 14px rgba(245, 210, 100, 0.24));
+}
+
+.santa-overlay-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Articulated natural galloping legs across all 4 reindeer */
+.so-leg {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.so-hind {
+  animation: soHindGallop 0.66s cubic-bezier(0.42, 0.02, 0.58, 0.98) infinite;
+}
+
+.so-front {
+  animation: soFrontGallop 0.66s cubic-bezier(0.42, 0.02, 0.58, 0.98) infinite;
+}
+
+.so-d4 { animation-delay: 0s; }
+.so-d3 { animation-delay: -0.14s; }
+.so-d2 { animation-delay: -0.28s; }
+.so-d1 { animation-delay: -0.42s; }
+
+@keyframes soHindGallop {
+  0%, 100% { transform: rotate(-14deg) scaleY(1.05); }
+  40% { transform: rotate(12deg) scaleY(0.93); }
+  70% { transform: rotate(5deg) scaleY(0.99); }
+}
+
+@keyframes soFrontGallop {
+  0%, 100% { transform: rotate(15deg) scaleY(1.04); }
+  40% { transform: rotate(-13deg) scaleY(0.92); }
+  70% { transform: rotate(-4deg) scaleY(0.99); }
+}
+
+/* Subtle organic sleigh float & bounce */
+.santa-overlay-bob {
+  will-change: transform;
+  animation: soSleighBounce 0.9s ease-in-out infinite;
+}
+
+@keyframes soSleighBounce {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  28% { transform: translate3d(0, -6px, 0) rotate(-1.2deg); }
+  58% { transform: translate3d(0, 1px, 0) rotate(0.4deg); }
+  80% { transform: translate3d(0, 4px, 0) rotate(1.0deg); }
+}
+
+/* Responsive mobile width: 160px (140-180px) */
+@media (max-width: 720px) {
+  .santa-overlay-actor {
+    width: 160px;
+  }
+}
+
+@media (max-width: 380px) {
+  .santa-overlay-actor {
+    width: 145px;
+  }
+}

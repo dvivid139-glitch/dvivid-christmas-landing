@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="santa-overlay.css" />
 </head>
 <body>
   <!-- Thin Glowing Festive Top Bar -->
@@ -48,33 +49,10 @@
   <main>
     <!-- ==================== HERO: STARRY NIGHT + FLYING SANTA CAR ==================== -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Twinkling Stars + Falling Snow Canvas (subtle over video bg) -->
+      <!-- Twinkling Stars + Falling Snow Canvas -->
       <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
 
-      <!-- Full-Bleed Moving 3D Santa Flight Video Background -->
-      <div class="hero-bg-video-wrap" aria-hidden="true">
-        <video
-          id="hero-santa-video"
-          class="hero-bg-video"
-          src="santa-flight.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          webkit-playsinline
-          preload="auto"
-        ></video>
-        <div class="hero-bg-scrim"></div>
-      </div>
-
-      <!-- Subtle Sound Toggle Pill for Background Video -->
-      <button type="button" id="video-sound-btn" class="video-sound-btn hero-sound-btn" aria-label="Unmute Christmas video" title="Toggle sound">
-        <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-        <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-        <span class="sound-label">Sound</span>
-      </button>
-
-      <!-- Hero Main Content (2-Column Floating Over Full-Bleed 3D Video Background) -->
+      <!-- Hero Main Content -->
       <div class="container hero-grid">
         <!-- Left: Merry Christmas Wish -->
         <div class="hero-copy reveal">
@@ -436,5 +414,6 @@
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="santa-overlay.js"></script>
 </body>
 </html>
