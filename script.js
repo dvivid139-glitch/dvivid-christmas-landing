@@ -934,6 +934,48 @@
     });
   }
 
+  // Real 3D Santa Flying Video: safe muted autoplay + sound toggle + reduced-motion support
+  function initHeroVideo() {
+    const video = document.getElementById("hero-santa-video");
+    const soundBtn = document.getElementById("video-sound-btn");
+    const ambientVid = document.querySelector(".ambient-vid");
+    if (!video) return;
+
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      if (ambientVid) {
+        ambientVid.removeAttribute("autoplay");
+        ambientVid.pause();
+      }
+      return;
+    }
+
+    const tryPlay = (v) => {
+      if (!v) return;
+      const p = v.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    tryPlay(video);
+    tryPlay(ambientVid);
+
+    if (soundBtn) {
+      const iconMuted = soundBtn.querySelector(".icon-muted");
+      const iconSound = soundBtn.querySelector(".icon-sound");
+      const label = soundBtn.querySelector(".sound-label");
+
+      soundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        video.muted = !video.muted;
+        if (!video.muted) tryPlay(video);
+        if (iconMuted) iconMuted.hidden = !video.muted;
+        if (iconSound) iconSound.hidden = video.muted;
+        if (label) label.textContent = video.muted ? "Sound" : "Mute";
+        soundBtn.setAttribute("aria-label", video.muted ? "Unmute Christmas video" : "Mute Christmas video");
+      });
+    }
+  }
+
   // Initialize
   renderCountryPicker();
   renderDestinationsGrid();
@@ -942,5 +984,5 @@
   bindSpotlightCards();
   observeReveals();
   initNightSky();
-  initSleighGlitterTrail();
+  initHeroVideo();
 })();

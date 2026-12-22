@@ -85,7 +85,7 @@ code {
 }
 
 .container {
-  width: min(1220px, calc(100% - 2.4rem));
+  width: min(1320px, calc(100% - 2.4rem));
   margin-inline: auto;
 }
 
@@ -635,15 +635,155 @@ code {
   height: 100%;
 }
 
-/* ==================== HERO GRID ==================== */
+/* ==================== 3D SANTA FLIGHT VIDEO SHOWCASE ==================== */
+.hero-ambient-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-vid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  filter: blur(26px) saturate(1.35);
+  transform: scale(1.12);
+}
+
+.ambient-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(4, 13, 33, 0.2) 0%, rgba(3, 9, 22, 0.85) 72%),
+    linear-gradient(180deg, rgba(2, 8, 22, 0.72) 0%, rgba(5, 22, 54, 0.4) 50%, rgba(4, 11, 26, 0.94) 100%);
+}
+
+/* 3-Zone Desktop Hero Grid: Wish Copy | 9:16 3D Santa Video | Boarding Pass Form */
 .hero-grid {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 0.92fr) 290px minmax(0, 1.12fr);
+  gap: 1.75rem;
   align-items: center;
 }
+
+.hero-video-column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.santa-cinema-frame {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #030916;
+  border: 1.5px solid rgba(245, 217, 123, 0.42);
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.65),
+    0 0 38px rgba(245, 217, 123, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.santa-cinema-frame:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: rgba(245, 217, 123, 0.72);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.72),
+    0 0 48px rgba(245, 217, 123, 0.28);
+}
+
+.cinema-gold-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: inset 0 0 28px rgba(245, 217, 123, 0.16);
+}
+
+.santa-cinema-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #030916;
+}
+
+.cinema-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(3, 9, 22, 0.25) 0%, transparent 18%, transparent 74%, rgba(3, 9, 22, 0.62) 100%);
+}
+
+/* Minimal, Lightly Faded Golden Dust Accent Along Bottom Edge */
+.cinema-dust {
+  position: absolute;
+  inset: auto 0 14% 0;
+  height: 36px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dust-dot {
+  position: absolute;
+  color: rgba(255, 238, 175, 0.72);
+  font-size: 11px;
+  text-shadow: 0 0 10px rgba(245, 208, 90, 0.55);
+  animation: dustFloat 3.6s ease-in-out infinite;
+}
+
+.d-a { left: 16%; bottom: 4px; font-size: 12px; }
+.d-b { left: 46%; bottom: 16px; font-size: 14px; animation-delay: -1.2s; opacity: 0.45; }
+.d-c { left: 74%; bottom: 8px; font-size: 10px; animation-delay: -2.4s; }
+
+@keyframes dustFloat {
+  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.2; }
+  50% { transform: translateY(-10px) scale(1.1); opacity: 0.68; }
+}
+
+.video-sound-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  min-height: 34px;
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 217, 123, 0.45);
+  background: rgba(4, 11, 26, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.video-sound-btn:hover {
+  transform: scale(1.05);
+  background: rgba(11, 26, 58, 0.92);
+  border-color: var(--gold-light);
+}
+
+/* ==================== HERO COPY ==================== */
 
 .season-badge {
   display: inline-flex;
@@ -673,10 +813,10 @@ code {
 }
 
 .hero-title {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-serif);
-  font-size: clamp(2.55rem, 5.1vw, 4.35rem);
-  line-height: 1.06;
+  font-size: clamp(2.2rem, 3.9vw, 3.35rem);
+  line-height: 1.08;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #FFFFFF;
@@ -1725,16 +1865,25 @@ select.has-error {
 }
 
 /* ==================== RESPONSIVE / MOBILE-ORIENTED ==================== */
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .hero {
-    padding: 4.5rem 0 5.5rem;
+    padding: 3.8rem 0 4.8rem;
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.1fr) 265px;
+    gap: 2rem;
   }
 
+  .form-column {
+    grid-column: 1 / -1;
+    max-width: 580px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 1024px) {
   .destinations-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1768,46 +1917,33 @@ select.has-error {
   }
 
   .hero {
-    padding: 3.8rem 0 4.4rem;
+    padding: 1.5rem 0 3.2rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  /* Put the 3D Santa Flying Video FIRST on mobile phones so it immediately wows! */
+  .hero-video-column {
+    order: -1;
+  }
+
+  .santa-cinema-frame {
+    max-width: 100%;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    max-height: 70svh;
+    border-radius: 22px;
   }
 
   .night-moon {
-    width: 68px;
-    height: 68px;
-    top: 18px;
-    right: 18px;
-  }
-
-  /* Keep Santa Sleigh + Reindeer soaring in 3D perspective across upper phone sky */
-  .santa-car-runner {
-    width: 290px;
-    top: 14%;
-    animation-name: santaFly3DMobile;
-    animation-duration: 12.5s;
-  }
-
-  @keyframes santaFly3DMobile {
-    0% {
-      transform: translate3d(-310px, 115px, 60px) rotateY(-10deg) rotateZ(-3deg) scale(1.02);
-      opacity: 0;
-    }
-    11% { opacity: 1; }
-    48% {
-      transform: translate3d(24vw, -30px, 0px) rotateY(4deg) rotateZ(-1.5deg) scale(0.86);
-      opacity: 1;
-    }
-    80% {
-      transform: translate3d(76vw, -140px, -160px) rotateY(22deg) rotateX(6deg) rotateZ(-5deg) scale(0.46);
-      opacity: 0.9;
-    }
-    96% {
-      transform: translate3d(104vw, -195px, -280px) rotateY(30deg) rotateX(10deg) rotateZ(-7deg) scale(0.22);
-      opacity: 0;
-    }
-    100% {
-      transform: translate3d(110vw, -210px, -310px) rotateY(32deg) rotateZ(-8deg) scale(0.16);
-      opacity: 0;
-    }
+    width: 58px;
+    height: 58px;
+    top: 12px;
+    right: 12px;
+    opacity: 0.65;
   }
 
   .hero-title {

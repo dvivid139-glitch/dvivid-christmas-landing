@@ -50,15 +50,19 @@
     <section class="hero" aria-labelledby="hero-title">
       <!-- Twinkling Stars + Falling Snow Canvas -->
       <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
-      <!-- Live Real-Time Golden Glitter Trail Canvas (follows rear end of Santa sleigh) -->
-      <canvas id="glitter-canvas" class="glitter-canvas" aria-hidden="true"></canvas>
 
       <!-- Ambient Aurora & Moon Glow -->
       <div class="aurora aurora-blue" aria-hidden="true"></div>
       <div class="aurora aurora-red" aria-hidden="true"></div>
       <div class="aurora aurora-gold" aria-hidden="true"></div>
 
-      <!-- Full Glowing Christmas Moon -->
+      <!-- Subtle Full-Width Ambient Backdrop from the 3D Video (fills desktop edges softly) -->
+      <div class="hero-ambient-video" aria-hidden="true">
+        <video class="ambient-vid" src="santa-flight.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="ambient-scrim"></div>
+      </div>
+
+      <!-- Glowing Christmas Moon -->
       <div class="night-moon" id="night-moon" role="button" tabindex="0" aria-label="Tap the moon for Christmas stardust" title="Tap for Christmas stardust!">
         <div class="moon-halo"></div>
         <div class="moon-disc">
@@ -68,131 +72,7 @@
         </div>
       </div>
 
-      <!-- FLYING SANTA SLEIGH & REINDEER (with Golden Glitter Trail at Rear End) -->
-      <div class="santa-flight-lane" aria-hidden="true">
-        <div class="santa-car-runner" id="santa-car-runner">
-          <div class="santa-car-bob">
-            <!-- Minimal, Lightly Faded Golden Glitter Whisper Behind the Sleigh's Rear End -->
-            <div class="sleigh-glitter-anchor" id="sleigh-glitter-anchor">
-              <span class="glitter-haze"></span>
-              <span class="glitter-stream stream-a"></span>
-              <span class="spark g1">✦</span>
-              <span class="spark g2">•</span>
-              <span class="spark g3">✧</span>
-            </div>
-
-            <!-- Articulated Santa Sleigh + 4 Running Reindeer (Same Single Root PNG!) -->
-            <svg
-              class="santa-sleigh-img santa-sleigh-svg"
-              viewBox="0 0 850 425"
-              xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink"
-              role="img"
-              aria-label=""
-            >
-              <defs>
-                <!-- Punch out lower leg zones cleanly from the torso/sleigh layer -->
-                <mask id="sleigh-body-mask">
-                  <rect width="850" height="425" fill="#FFFFFF" />
-                  <g fill="#000000">
-                    <!-- Deer 1 hind & front -->
-                    <polygon points="292,254 322,262 316,276 264,319 235,316 274,270" />
-                    <polygon points="354,226 382,218 408,224 404,258 368,274 344,254" />
-                    <!-- Deer 2 hind & front -->
-                    <polygon points="454,183 482,190 472,208 424,236 402,230 434,194" />
-                    <polygon points="508,162 536,154 560,164 552,190 518,204 496,188" />
-                    <!-- Deer 3 hind & front -->
-                    <polygon points="600,126 626,132 618,150 578,175 556,168 584,138" />
-                    <polygon points="646,106 674,98 694,110 684,136 654,146 636,130" />
-                    <!-- Deer 4 hind & front -->
-                    <polygon points="732,84 758,90 746,104 708,128 688,122 716,92" />
-                    <polygon points="776,64 804,56 828,68 824,96 794,102 772,84" />
-                  </g>
-                </mask>
-
-                <!-- Slightly taller clip regions so leg tops stay seamlessly tucked inside fur while swinging -->
-                <clipPath id="d1-hind"><polygon points="287,236 326,246 318,276 264,321 233,318 271,264" /></clipPath>
-                <clipPath id="d1-front"><polygon points="348,212 384,207 409,220 406,260 366,277 340,256" /></clipPath>
-
-                <clipPath id="d2-hind"><polygon points="449,166 485,176 474,209 424,239 398,233 430,190" /></clipPath>
-                <clipPath id="d2-front"><polygon points="503,149 538,143 563,162 554,193 516,207 494,188" /></clipPath>
-
-                <clipPath id="d3-hind"><polygon points="595,111 630,118 620,152 578,177 554,170 581,132" /></clipPath>
-                <clipPath id="d3-front"><polygon points="641,94 676,88 697,108 686,138 652,149 634,130" /></clipPath>
-
-                <clipPath id="d4-hind"><polygon points="727,70 762,78 748,106 708,130 685,124 712,86" /></clipPath>
-                <clipPath id="d4-front"><polygon points="771,52 806,47 831,66 827,98 792,105 768,84" /></clipPath>
-              </defs>
-
-              <!-- 8 Articulated Running Legs (nested SVG translate pivots work identically across ALL browsers & mobile Safari) -->
-              <g transform="translate(301, 245)">
-                <g class="deer-leg leg-hind d1">
-                  <g transform="translate(-301, -245)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d1-hind)" />
-                  </g>
-                </g>
-              </g>
-              <g transform="translate(365, 222)">
-                <g class="deer-leg leg-front d1">
-                  <g transform="translate(-365, -222)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d1-front)" />
-                  </g>
-                </g>
-              </g>
-
-              <g transform="translate(459, 175)">
-                <g class="deer-leg leg-hind d2">
-                  <g transform="translate(-459, -175)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d2-hind)" />
-                  </g>
-                </g>
-              </g>
-              <g transform="translate(518, 156)">
-                <g class="deer-leg leg-front d2">
-                  <g transform="translate(-518, -156)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d2-front)" />
-                  </g>
-                </g>
-              </g>
-
-              <g transform="translate(609, 119)">
-                <g class="deer-leg leg-hind d3">
-                  <g transform="translate(-609, -119)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d3-hind)" />
-                  </g>
-                </g>
-              </g>
-              <g transform="translate(656, 100)">
-                <g class="deer-leg leg-front d3">
-                  <g transform="translate(-656, -100)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d3-front)" />
-                  </g>
-                </g>
-              </g>
-
-              <g transform="translate(736, 77)">
-                <g class="deer-leg leg-hind d4">
-                  <g transform="translate(-736, -77)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d4-hind)" />
-                  </g>
-                </g>
-              </g>
-              <g transform="translate(786, 58)">
-                <g class="deer-leg leg-front d4">
-                  <g transform="translate(-786, -58)">
-                    <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" clip-path="url(#d4-front)" />
-                  </g>
-                </g>
-              </g>
-
-              <!-- Main Sleigh, Santa, Gifts, Harnesses, Bodies, Heads & Antlers (Always Crisp on Top) -->
-              <image href="santa-sleigh.png" xlink:href="santa-sleigh.png" width="850" height="425" mask="url(#sleigh-body-mask)" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Main Content -->
+      <!-- Hero Main Content (3-Zone on Desktop: Wish | 3D Santa Video | Boarding Pass Form) -->
       <div class="container hero-grid">
         <!-- Left: Merry Christmas Wish -->
         <div class="hero-copy reveal">
@@ -208,7 +88,7 @@
           </h1>
 
           <p class="hero-lead">
-            Warm festive wishes from <strong>D-VIVID Consultant</strong>. As Santa takes off across the winter sky, let’s launch your <strong>2027 Study Abroad</strong> journey with trusted guidance across 8 leading destinations.
+            Warm festive wishes from <strong>D-VIVID Consultant</strong>. Launch your <strong>2027 Study Abroad</strong> journey with trusted guidance across 8 leading destinations.
           </p>
 
           <!-- Interactive Country Quick-Select Chips -->
@@ -232,6 +112,39 @@
             <li><span class="pillar-dot" aria-hidden="true"></span>Abroad Study</li>
             <li><span class="pillar-dot" aria-hidden="true"></span>Psychometric Testing</li>
           </ul>
+        </div>
+
+        <!-- Center: Realistic 3D Flying Santa & Running Reindeer Video Showcase -->
+        <div class="hero-video-column reveal">
+          <div class="santa-cinema-frame">
+            <div class="cinema-gold-glow" aria-hidden="true"></div>
+            <video
+              id="hero-santa-video"
+              class="santa-cinema-video"
+              src="santa-flight.mp4"
+              poster="santa-sleigh.png"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="3D animation of Santa flying in his sleigh with running reindeer"
+            ></video>
+            <!-- Soft Feather Vignette so the video melts into the midnight hero -->
+            <div class="cinema-vignette" aria-hidden="true"></div>
+            <!-- Minimal Faded Golden Dust Shimmer at Bottom Edge -->
+            <div class="cinema-dust" aria-hidden="true">
+              <span class="dust-dot d-a">✦</span>
+              <span class="dust-dot d-b">•</span>
+              <span class="dust-dot d-c">✧</span>
+            </div>
+            <!-- Subtle Sound Toggle Button -->
+            <button type="button" id="video-sound-btn" class="video-sound-btn" aria-label="Unmute Christmas video" title="Toggle sound">
+              <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span class="sound-label">Sound</span>
+            </button>
+          </div>
         </div>
 
         <!-- Right: Boarding-Pass Style Study Abroad Enquiry Form -->
