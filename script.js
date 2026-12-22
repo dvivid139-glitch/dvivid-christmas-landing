@@ -934,30 +934,23 @@
     });
   }
 
-  // Real 3D Santa Flying Video: safe muted autoplay + sound toggle + reduced-motion support
+  // Full-bleed background 3D Santa video: safe muted autoplay + sound toggle + reduced-motion support
   function initHeroVideo() {
     const video = document.getElementById("hero-santa-video");
     const soundBtn = document.getElementById("video-sound-btn");
-    const ambientVid = document.querySelector(".ambient-vid");
     if (!video) return;
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.removeAttribute("autoplay");
       video.pause();
-      if (ambientVid) {
-        ambientVid.removeAttribute("autoplay");
-        ambientVid.pause();
-      }
       return;
     }
 
-    const tryPlay = (v) => {
-      if (!v) return;
-      const p = v.play();
+    const tryPlay = () => {
+      const p = video.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
-    tryPlay(video);
-    tryPlay(ambientVid);
+    tryPlay();
 
     if (soundBtn) {
       const iconMuted = soundBtn.querySelector(".icon-muted");
@@ -967,7 +960,7 @@
       soundBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         video.muted = !video.muted;
-        if (!video.muted) tryPlay(video);
+        if (!video.muted) tryPlay();
         if (iconMuted) iconMuted.hidden = !video.muted;
         if (iconSound) iconSound.hidden = video.muted;
         if (label) label.textContent = video.muted ? "Sound" : "Mute";

@@ -48,31 +48,33 @@
   <main>
     <!-- ==================== HERO: STARRY NIGHT + FLYING SANTA CAR ==================== -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Twinkling Stars + Falling Snow Canvas -->
+      <!-- Twinkling Stars + Falling Snow Canvas (subtle over video bg) -->
       <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
 
-      <!-- Ambient Aurora & Moon Glow -->
-      <div class="aurora aurora-blue" aria-hidden="true"></div>
-      <div class="aurora aurora-red" aria-hidden="true"></div>
-      <div class="aurora aurora-gold" aria-hidden="true"></div>
-
-      <!-- Subtle Full-Width Ambient Backdrop from the 3D Video (fills desktop edges softly) -->
-      <div class="hero-ambient-video" aria-hidden="true">
-        <video class="ambient-vid" src="santa-flight.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <div class="ambient-scrim"></div>
+      <!-- Full-Bleed Moving 3D Santa Flight Video Background -->
+      <div class="hero-bg-video-wrap" aria-hidden="true">
+        <video
+          id="hero-santa-video"
+          class="hero-bg-video"
+          src="santa-flight.mp4"
+          poster="santa-sleigh.png"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+        <div class="hero-bg-scrim"></div>
       </div>
 
-      <!-- Glowing Christmas Moon -->
-      <div class="night-moon" id="night-moon" role="button" tabindex="0" aria-label="Tap the moon for Christmas stardust" title="Tap for Christmas stardust!">
-        <div class="moon-halo"></div>
-        <div class="moon-disc">
-          <span class="crater crater-1"></span>
-          <span class="crater crater-2"></span>
-          <span class="crater crater-3"></span>
-        </div>
-      </div>
+      <!-- Subtle Sound Toggle Pill for Background Video -->
+      <button type="button" id="video-sound-btn" class="video-sound-btn hero-sound-btn" aria-label="Unmute Christmas video" title="Toggle sound">
+        <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span class="sound-label">Sound</span>
+      </button>
 
-      <!-- Hero Main Content (3-Zone on Desktop: Wish | 3D Santa Video | Boarding Pass Form) -->
+      <!-- Hero Main Content (2-Column Floating Over Full-Bleed 3D Video Background) -->
       <div class="container hero-grid">
         <!-- Left: Merry Christmas Wish -->
         <div class="hero-copy reveal">
@@ -112,39 +114,6 @@
             <li><span class="pillar-dot" aria-hidden="true"></span>Abroad Study</li>
             <li><span class="pillar-dot" aria-hidden="true"></span>Psychometric Testing</li>
           </ul>
-        </div>
-
-        <!-- Center: Realistic 3D Flying Santa & Running Reindeer Video Showcase -->
-        <div class="hero-video-column reveal">
-          <div class="santa-cinema-frame">
-            <div class="cinema-gold-glow" aria-hidden="true"></div>
-            <video
-              id="hero-santa-video"
-              class="santa-cinema-video"
-              src="santa-flight.mp4"
-              poster="santa-sleigh.png"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="auto"
-              aria-label="3D animation of Santa flying in his sleigh with running reindeer"
-            ></video>
-            <!-- Soft Feather Vignette so the video melts into the midnight hero -->
-            <div class="cinema-vignette" aria-hidden="true"></div>
-            <!-- Minimal Faded Golden Dust Shimmer at Bottom Edge -->
-            <div class="cinema-dust" aria-hidden="true">
-              <span class="dust-dot d-a">✦</span>
-              <span class="dust-dot d-b">•</span>
-              <span class="dust-dot d-c">✧</span>
-            </div>
-            <!-- Subtle Sound Toggle Button -->
-            <button type="button" id="video-sound-btn" class="video-sound-btn" aria-label="Unmute Christmas video" title="Toggle sound">
-              <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-              <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span class="sound-label">Sound</span>
-            </button>
-          </div>
         </div>
 
         <!-- Right: Boarding-Pass Style Study Abroad Enquiry Form -->

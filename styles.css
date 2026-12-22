@@ -635,152 +635,72 @@ code {
   height: 100%;
 }
 
-/* ==================== 3D SANTA FLIGHT VIDEO SHOWCASE ==================== */
-.hero-ambient-video {
+/* ==================== FULL-BLEED 3D VIDEO BACKGROUND ==================== */
+.hero-bg-video-wrap {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: #020816;
 }
 
-.ambient-vid {
+.hero-bg-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.24;
-  filter: blur(26px) saturate(1.35);
-  transform: scale(1.12);
-}
-
-.ambient-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(4, 13, 33, 0.2) 0%, rgba(3, 9, 22, 0.85) 72%),
-    linear-gradient(180deg, rgba(2, 8, 22, 0.72) 0%, rgba(5, 22, 54, 0.4) 50%, rgba(4, 11, 26, 0.94) 100%);
-}
-
-/* 3-Zone Desktop Hero Grid: Wish Copy | 9:16 3D Santa Video | Boarding Pass Form */
-.hero-grid {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) 290px minmax(0, 1.12fr);
-  gap: 1.75rem;
-  align-items: center;
-}
-
-.hero-video-column {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.santa-cinema-frame {
-  position: relative;
-  width: 100%;
-  max-width: 310px;
-  aspect-ratio: 9 / 16;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #030916;
-  border: 1.5px solid rgba(245, 217, 123, 0.42);
-  box-shadow:
-    0 26px 65px rgba(0, 0, 0, 0.65),
-    0 0 38px rgba(245, 217, 123, 0.16),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-}
-
-.santa-cinema-frame:hover {
-  transform: translateY(-4px) scale(1.015);
-  border-color: rgba(245, 217, 123, 0.72);
-  box-shadow:
-    0 34px 80px rgba(0, 0, 0, 0.72),
-    0 0 48px rgba(245, 217, 123, 0.28);
-}
-
-.cinema-gold-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 3;
-  box-shadow: inset 0 0 28px rgba(245, 217, 123, 0.16);
-}
-
-.santa-cinema-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.72;
+  filter: saturate(1.06) contrast(1.04);
   display: block;
-  background: #030916;
 }
 
-.cinema-vignette {
+.hero-bg-scrim {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 2;
   background:
-    linear-gradient(180deg, rgba(3, 9, 22, 0.25) 0%, transparent 18%, transparent 74%, rgba(3, 9, 22, 0.62) 100%);
+    linear-gradient(90deg, rgba(3, 9, 22, 0.72) 0%, rgba(3, 9, 22, 0.28) 48%, rgba(3, 9, 22, 0.56) 100%),
+    linear-gradient(180deg, rgba(2, 8, 22, 0.42) 0%, rgba(4, 13, 33, 0.14) 45%, rgba(4, 11, 26, 0.88) 100%);
 }
 
-/* Minimal, Lightly Faded Golden Dust Accent Along Bottom Edge */
-.cinema-dust {
+.hero-sound-btn {
   position: absolute;
-  inset: auto 0 14% 0;
-  height: 36px;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.dust-dot {
-  position: absolute;
-  color: rgba(255, 238, 175, 0.72);
-  font-size: 11px;
-  text-shadow: 0 0 10px rgba(245, 208, 90, 0.55);
-  animation: dustFloat 3.6s ease-in-out infinite;
-}
-
-.d-a { left: 16%; bottom: 4px; font-size: 12px; }
-.d-b { left: 46%; bottom: 16px; font-size: 14px; animation-delay: -1.2s; opacity: 0.45; }
-.d-c { left: 74%; bottom: 8px; font-size: 10px; animation-delay: -2.4s; }
-
-@keyframes dustFloat {
-  0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.2; }
-  50% { transform: translateY(-10px) scale(1.1); opacity: 0.68; }
-}
-
-.video-sound-btn {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 5;
+  left: max(18px, calc((100% - 1320px) / 2 + 12px));
+  bottom: 26px;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: 0.36rem;
-  min-height: 34px;
-  padding: 0.35rem 0.72rem;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.42rem 0.86rem;
   border-radius: 999px;
-  border: 1px solid rgba(245, 217, 123, 0.45);
-  background: rgba(4, 11, 26, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 217, 123, 0.48);
+  background: rgba(4, 11, 26, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--gold-light);
   font-family: inherit;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.video-sound-btn:hover {
+.hero-sound-btn:hover {
   transform: scale(1.05);
   background: rgba(11, 26, 58, 0.92);
   border-color: var(--gold-light);
+}
+
+/* 2-Column Hero Floating Over Full-Bleed Moving Video Background */
+.hero-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: center;
 }
 
 /* ==================== HERO COPY ==================== */
@@ -813,14 +733,14 @@ code {
 }
 
 .hero-title {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.25rem;
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 3.9vw, 3.35rem);
-  line-height: 1.08;
+  font-size: clamp(2.5rem, 5vw, 4.15rem);
+  line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #FFFFFF;
-  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.55);
 }
 
 .hero-title-accent {
@@ -923,9 +843,9 @@ code {
 /* ==================== BOARDING-PASS ENQUIRY CARD ==================== */
 .boarding-card {
   position: relative;
-  background: rgba(8, 20, 46, 0.82);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  background: rgba(8, 20, 46, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-radius: var(--radius-lg);
   padding: 2rem 1.9rem 1.75rem;
   border: 1px solid rgba(245, 217, 123, 0.32);
@@ -1865,25 +1785,16 @@ select.has-error {
 }
 
 /* ==================== RESPONSIVE / MOBILE-ORIENTED ==================== */
-@media (max-width: 1120px) {
+@media (max-width: 1024px) {
   .hero {
-    padding: 3.8rem 0 4.8rem;
+    padding: 4rem 0 5rem;
   }
 
   .hero-grid {
-    grid-template-columns: minmax(0, 1.1fr) 265px;
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
   }
 
-  .form-column {
-    grid-column: 1 / -1;
-    max-width: 580px;
-    width: 100%;
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 1024px) {
   .destinations-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1917,33 +1828,22 @@ select.has-error {
   }
 
   .hero {
-    padding: 1.5rem 0 3.2rem;
+    padding: 2.6rem 0 3.8rem;
   }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
+  .hero-bg-video {
+    object-position: center 22%;
+    opacity: 0.78;
   }
 
-  /* Put the 3D Santa Flying Video FIRST on mobile phones so it immediately wows! */
-  .hero-video-column {
-    order: -1;
+  .hero-bg-scrim {
+    background: linear-gradient(180deg, rgba(2, 8, 22, 0.36) 0%, rgba(3, 9, 22, 0.42) 38%, rgba(4, 11, 26, 0.88) 100%);
   }
 
-  .santa-cinema-frame {
-    max-width: 100%;
-    width: 100%;
-    aspect-ratio: 9 / 14;
-    max-height: 70svh;
-    border-radius: 22px;
-  }
-
-  .night-moon {
-    width: 58px;
-    height: 58px;
-    top: 12px;
-    right: 12px;
-    opacity: 0.65;
+  .hero-sound-btn {
+    left: auto;
+    right: 14px;
+    bottom: 18px;
   }
 
   .hero-title {
