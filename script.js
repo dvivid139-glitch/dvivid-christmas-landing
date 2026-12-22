@@ -853,36 +853,36 @@
       // Only emit when sleigh is actually visible inside the sky viewport
       if (opacity < 0.08 || sRect.width < 20) return;
 
-      // Exact rear golden runner & gift edge of assets/santa-sleigh.png (left ~4-16%, bottom ~66-95%)
+      // Minimal, delicate rear-end glitter dust (soft fade toward the tail)
       for (let i = 0; i < emitCount; i++) {
-        const anchorX = sRect.left - hostRect.left + sRect.width * (0.03 + Math.random() * 0.16);
-        const anchorY = sRect.top - hostRect.top + sRect.height * (0.68 + Math.random() * 0.27);
-        const isGlint = Math.random() > 0.72;
+        const anchorX = sRect.left - hostRect.left + sRect.width * (0.04 + Math.random() * 0.13);
+        const anchorY = sRect.top - hostRect.top + sRect.height * (0.72 + Math.random() * 0.21);
+        const isGlint = Math.random() > 0.85;
         particles.push({
           x: anchorX,
           y: anchorY,
-          vx: -1.1 - Math.random() * 2.1,
-          vy: 0.35 + Math.random() * 1.45,
+          vx: -0.9 - Math.random() * 1.45,
+          vy: 0.25 + Math.random() * 1.0,
           life: 1,
-          decay: 0.011 + Math.random() * 0.016,
-          size: isGlint ? 3.8 + Math.random() * 4.8 : 1.0 + Math.random() * 2.6,
+          decay: 0.015 + Math.random() * 0.018,
+          size: isGlint ? 2.2 + Math.random() * 2.1 : 0.7 + Math.random() * 1.35,
           isGlint,
           twinkle: Math.random() * Math.PI * 2,
-          twinkleSpeed: 0.18 + Math.random() * 0.22,
+          twinkleSpeed: 0.14 + Math.random() * 0.16,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
 
-      // Cap particles for silky 60fps performance on mobile
-      if (particles.length > 260) {
-        particles.splice(0, particles.length - 260);
+      // Keep trail minimal and refined
+      if (particles.length > 85) {
+        particles.splice(0, particles.length - 85);
       }
     }
 
     function step() {
       ctx.clearRect(0, 0, width, height);
 
-      const perFrame = boostFrames > 0 ? 11 : 4;
+      const perFrame = boostFrames > 0 ? 4 : Math.random() > 0.35 ? 2 : 1;
       if (boostFrames > 0) boostFrames--;
       spawnFromRearEnd(perFrame);
 
@@ -891,7 +891,7 @@
         p.x += p.vx;
         p.y += p.vy;
         p.vx *= 0.985;
-        p.vy += 0.014; // Delicate downward shimmer drift
+        p.vy += 0.01; // Subtle downward float
         p.life -= p.decay;
         p.twinkle += p.twinkleSpeed;
 
@@ -901,16 +901,18 @@
         }
 
         const shimmer = 0.55 + 0.45 * Math.sin(p.twinkle);
-        const alpha = Math.max(0, Math.min(1, p.life * shimmer));
+        // Quadratic fade-out so the ending tail feathers lightly & softly into the dark sky
+        const alpha = Math.max(0, Math.min(0.68, p.life * p.life * shimmer * 0.75));
+        const scale = 0.35 + 0.65 * p.life;
 
         if (p.isGlint) {
-          drawDiamondGlint(p.x, p.y, p.size * (0.65 + 0.35 * p.life), alpha, p.color);
+          drawDiamondGlint(p.x, p.y, p.size * scale, alpha, p.color);
         } else {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.size * scale, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${p.color}, ${alpha})`;
-          ctx.shadowBlur = 7;
-          ctx.shadowColor = "rgba(255, 210, 70, 0.85)";
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = "rgba(255, 212, 85, 0.45)";
           ctx.fill();
           ctx.shadowBlur = 0;
         }

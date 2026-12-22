@@ -450,7 +450,8 @@ code {
 
 .santa-car-bob {
   position: relative;
-  animation: carHoverBob 2.8s ease-in-out infinite;
+  animation: gallopCadence 0.92s ease-in-out infinite;
+  transform-origin: 55% 48%;
 }
 
 .santa-sleigh-img {
@@ -461,88 +462,110 @@ code {
   display: block;
   user-select: none;
   -webkit-user-select: none;
+  overflow: visible;
 }
 
-/* Anchored Golden Glitter Mist & Shimmering Tail at the Sleigh's Rear End */
+/* Articulated Running Reindeer Legs (phase-offset wave across the 4 deer) */
+.deer-leg {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.leg-hind {
+  animation: hindGallop 0.72s ease-in-out infinite;
+}
+
+.leg-front {
+  animation: frontGallop 0.72s ease-in-out infinite;
+}
+
+.d4 { animation-delay: 0s; }
+.d3 { animation-delay: -0.14s; }
+.d2 { animation-delay: -0.28s; }
+.d1 { animation-delay: -0.42s; }
+
+@keyframes hindGallop {
+  0%, 100% { transform: rotate(-13deg); }
+  45% { transform: rotate(12deg); }
+  72% { transform: rotate(5deg); }
+}
+
+@keyframes frontGallop {
+  0%, 100% { transform: rotate(14deg); }
+  45% { transform: rotate(-12deg); }
+  72% { transform: rotate(-4deg); }
+}
+
+/* Whole-team airy sky gallop pitch & stride */
+@keyframes gallopCadence {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scaleX(1); }
+  25% { transform: translateY(-9px) rotate(-1.6deg) scaleX(1.016); }
+  52% { transform: translateY(-2px) rotate(0.4deg) scaleX(0.996); }
+  76% { transform: translateY(3px) rotate(1.3deg) scaleX(0.99); }
+}
+
+/* Minimal, Softly Faded Golden Glitter Whisper Behind the Sleigh's Rear End */
 .sleigh-glitter-anchor {
   position: absolute;
-  left: -18%;
-  top: 66%;
-  width: 34%;
-  height: 36%;
+  left: -14%;
+  top: 68%;
+  width: 28%;
+  height: 30%;
   z-index: 1;
   pointer-events: none;
 }
 
 .glitter-haze {
   position: absolute;
-  right: 8%;
-  top: 12%;
-  width: 115%;
-  height: 92%;
+  right: 12%;
+  top: 18%;
+  width: 92%;
+  height: 76%;
   border-radius: 50%;
   background: radial-gradient(
-    ellipse at 72% 48%,
-    rgba(255, 240, 168, 0.85) 0%,
-    rgba(218, 170, 38, 0.52) 34%,
-    rgba(218, 170, 38, 0.14) 64%,
-    transparent 82%
+    ellipse at 74% 48%,
+    rgba(255, 240, 178, 0.36) 0%,
+    rgba(218, 170, 38, 0.16) 38%,
+    transparent 74%
   );
-  filter: blur(10px);
-  animation: trailFlicker 1.2s ease-in-out infinite alternate;
+  filter: blur(12px);
+  animation: trailFlicker 1.6s ease-in-out infinite alternate;
 }
 
 .glitter-stream {
   position: absolute;
-  right: 22%;
-  height: 16px;
+  right: 26%;
+  height: 8px;
   border-radius: 999px;
-  filter: blur(4px);
+  filter: blur(5px);
   transform-origin: right center;
-  animation: trailFlicker 0.8s ease-in-out infinite alternate;
+  animation: trailFlicker 1.2s ease-in-out infinite alternate;
 }
 
 .stream-a {
-  top: 40%;
-  width: 135%;
+  top: 46%;
+  width: 112%;
   transform: rotate(-16deg);
   background: linear-gradient(
     270deg,
-    rgba(255, 248, 204, 0.92) 0%,
-    rgba(245, 200, 66, 0.65) 35%,
-    rgba(212, 162, 34, 0.22) 70%,
+    rgba(255, 242, 188, 0.38) 0%,
+    rgba(240, 198, 72, 0.18) 38%,
+    rgba(212, 162, 34, 0.04) 72%,
     transparent 100%
   );
-}
-
-.stream-b {
-  top: 68%;
-  width: 110%;
-  height: 10px;
-  transform: rotate(-22deg);
-  background: linear-gradient(
-    270deg,
-    rgba(255, 232, 130, 0.82) 0%,
-    rgba(230, 176, 42, 0.42) 45%,
-    transparent 100%
-  );
-  animation-delay: -0.35s;
 }
 
 .spark {
   position: absolute;
-  color: #FFF4B8;
-  font-size: 14px;
-  text-shadow: 0 0 12px rgba(255, 224, 102, 1), 0 0 22px rgba(212, 165, 34, 0.85);
-  animation: sparkDrift 1.45s ease-out infinite;
+  color: #FFF0B2;
+  font-size: 10px;
+  text-shadow: 0 0 8px rgba(245, 210, 95, 0.65);
+  animation: sparkDrift 1.65s ease-out infinite;
 }
 
-.g1 { right: 20%; top: 18%; font-size: 17px; animation-delay: 0s; }
-.g2 { right: 42%; top: 68%; font-size: 18px; color: #FFD966; animation-delay: 0.22s; }
-.g3 { right: 56%; top: 28%; font-size: 13px; color: #FFFFFF; animation-delay: 0.48s; }
-.g4 { right: 74%; top: 58%; font-size: 16px; color: #FFE58F; animation-delay: 0.72s; }
-.g5 { right: 92%; top: 32%; font-size: 14px; color: #FFD24C; animation-delay: 0.96s; }
-.g6 { right: 108%; top: 72%; font-size: 12px; color: #FFFFFF; animation-delay: 1.18s; }
+.g1 { right: 24%; top: 26%; font-size: 11px; animation-delay: 0s; }
+.g2 { right: 48%; top: 64%; font-size: 12px; color: #F7D877; animation-delay: 0.45s; }
+.g3 { right: 72%; top: 38%; font-size: 9px; color: rgba(255, 255, 255, 0.8); animation-delay: 0.95s; }
 
 /* The uploaded image is ALREADY angled diagonally upward to the right! */
 @keyframes santaFlyAway {
@@ -577,14 +600,14 @@ code {
 }
 
 @keyframes trailFlicker {
-  from { opacity: 0.76; }
-  to { opacity: 1; }
+  from { opacity: 0.55; }
+  to { opacity: 0.88; }
 }
 
 @keyframes sparkDrift {
-  0% { opacity: 0; transform: translate(10px, -6px) scale(0.5) rotate(0deg); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-52px, 28px) scale(1.3) rotate(65deg); }
+  0% { opacity: 0; transform: translate(6px, -4px) scale(0.45) rotate(0deg); }
+  22% { opacity: 0.72; }
+  100% { opacity: 0; transform: translate(-42px, 22px) scale(0.8) rotate(50deg); }
 }
 
 /* Winter Pine Horizon Silhouette */
@@ -1908,6 +1931,7 @@ select.has-error {
   .pulse-star,
   .santa-car-runner,
   .santa-car-bob,
+  .deer-leg,
   .glitter-haze,
   .glitter-stream,
   .spark,
