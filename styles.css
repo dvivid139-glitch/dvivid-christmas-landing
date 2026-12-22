@@ -414,34 +414,36 @@ code {
   50% { transform: scale(1.1); opacity: 1; }
 }
 
-/* ==================== FLYING SANTA SLEIGH + GOLDEN GLITTER ==================== */
+/* ==================== FLYING SANTA SLEIGH + 3D PERSPECTIVE FLIGHT ==================== */
 .santa-flight-lane {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 76% 20%;
 }
 
 .santa-car-runner {
   position: absolute;
-  width: clamp(300px, 44vw, 620px);
+  width: clamp(310px, 46vw, 640px);
   left: 0;
   top: 42%;
   pointer-events: auto;
   cursor: pointer;
-  animation: santaFlyAway 16s cubic-bezier(0.32, 0.08, 0.55, 1) infinite;
-  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  animation: santaFly3D 16s cubic-bezier(0.32, 0.08, 0.55, 1) infinite;
+  will-change: transform, opacity, filter;
   filter:
-    drop-shadow(0 0 22px rgba(245, 217, 123, 0.36))
-    drop-shadow(0 20px 36px rgba(0, 0, 0, 0.58));
-  transition: filter 0.25s ease;
+    drop-shadow(0 0 18px rgba(245, 217, 123, 0.28))
+    drop-shadow(0 20px 36px rgba(0, 0, 0, 0.55));
 }
 
 .santa-car-runner:hover {
   filter:
-    drop-shadow(0 0 32px rgba(255, 232, 130, 0.72))
-    drop-shadow(0 20px 38px rgba(226, 0, 17, 0.28));
+    drop-shadow(0 0 28px rgba(255, 232, 130, 0.62))
+    drop-shadow(0 22px 40px rgba(0, 0, 0, 0.6));
 }
 
 .santa-car-runner.is-boosting {
@@ -450,8 +452,9 @@ code {
 
 .santa-car-bob {
   position: relative;
-  animation: gallopCadence 0.92s ease-in-out infinite;
-  transform-origin: 55% 48%;
+  transform-style: preserve-3d;
+  animation: gallopCadence 0.86s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-origin: 58% 48%;
 }
 
 .santa-sleigh-img {
@@ -465,43 +468,44 @@ code {
   overflow: visible;
 }
 
-/* Articulated Running Reindeer Legs (phase-offset wave across the 4 deer) */
+/* Articulated Running Reindeer Legs with 3D stride foreshortening (phase-offset wave across the 4 deer) */
 .deer-leg {
   transform-origin: 0 0;
   will-change: transform;
 }
 
 .leg-hind {
-  animation: hindGallop 0.72s ease-in-out infinite;
+  animation: hindGallop3D 0.68s cubic-bezier(0.42, 0.02, 0.58, 0.98) infinite;
 }
 
 .leg-front {
-  animation: frontGallop 0.72s ease-in-out infinite;
+  animation: frontGallop3D 0.68s cubic-bezier(0.42, 0.02, 0.58, 0.98) infinite;
 }
 
 .d4 { animation-delay: 0s; }
-.d3 { animation-delay: -0.14s; }
-.d2 { animation-delay: -0.28s; }
-.d1 { animation-delay: -0.42s; }
+.d3 { animation-delay: -0.15s; }
+.d2 { animation-delay: -0.30s; }
+.d1 { animation-delay: -0.45s; }
 
-@keyframes hindGallop {
-  0%, 100% { transform: rotate(-13deg); }
-  45% { transform: rotate(12deg); }
-  72% { transform: rotate(5deg); }
+/* Fore-shortening scaleY/skewX gives convincing 3D arc motion toward & away from camera */
+@keyframes hindGallop3D {
+  0%, 100% { transform: rotate(-15deg) scaleY(1.06) skewX(-3deg); }
+  38% { transform: rotate(13deg) scaleY(0.92) skewX(3deg); }
+  66% { transform: rotate(6deg) scaleY(0.98) skewX(1deg); }
 }
 
-@keyframes frontGallop {
-  0%, 100% { transform: rotate(14deg); }
-  45% { transform: rotate(-12deg); }
-  72% { transform: rotate(-4deg); }
+@keyframes frontGallop3D {
+  0%, 100% { transform: rotate(16deg) scaleY(1.04) skewX(3deg); }
+  38% { transform: rotate(-14deg) scaleY(0.91) skewX(-3deg); }
+  66% { transform: rotate(-5deg) scaleY(0.98) skewX(-1deg); }
 }
 
-/* Whole-team airy sky gallop pitch & stride */
+/* Whole-team airy 3D sky gallop pitch, lift & muscular stretch */
 @keyframes gallopCadence {
-  0%, 100% { transform: translateY(0px) rotate(0deg) scaleX(1); }
-  25% { transform: translateY(-9px) rotate(-1.6deg) scaleX(1.016); }
-  52% { transform: translateY(-2px) rotate(0.4deg) scaleX(0.996); }
-  76% { transform: translateY(3px) rotate(1.3deg) scaleX(0.99); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scaleX(1); }
+  26% { transform: translate3d(4px, -11px, 18px) rotate(-1.9deg) scaleX(1.022) scaleY(0.985); }
+  52% { transform: translate3d(1px, -2px, 4px) rotate(0.5deg) scaleX(0.994) scaleY(1.006); }
+  76% { transform: translate3d(-2px, 4px, -10px) rotate(1.6deg) scaleX(0.986) scaleY(1.012); }
 }
 
 /* Minimal, Softly Faded Golden Glitter Whisper Behind the Sleigh's Rear End */
@@ -567,30 +571,35 @@ code {
 .g2 { right: 48%; top: 64%; font-size: 12px; color: #F7D877; animation-delay: 0.45s; }
 .g3 { right: 72%; top: 38%; font-size: 9px; color: rgba(255, 255, 255, 0.8); animation-delay: 0.95s; }
 
-/* The uploaded image is ALREADY angled diagonally upward to the right! */
-@keyframes santaFlyAway {
+/* True 3D Banking Perspective Flight: enters near foreground-left, banks past moon & recedes into night sky */
+@keyframes santaFly3D {
   0% {
-    transform: translate(-620px, 230px) rotate(-4deg) scale(1.04);
+    transform: translate3d(-660px, 235px, 140px) rotateY(-12deg) rotateX(4deg) rotateZ(-3deg) scale(1.08);
     opacity: 0;
+    filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.58));
   }
-  8% {
+  9% {
     opacity: 1;
   }
   44% {
-    transform: translate(34vw, -40px) rotate(-2deg) scale(0.92);
+    transform: translate3d(32vw, -36px, 0px) rotateY(4deg) rotateX(-2deg) rotateZ(-1.5deg) scale(0.92);
     opacity: 1;
+    filter: brightness(1.04) drop-shadow(0 0 20px rgba(245, 217, 123, 0.28)) drop-shadow(0 20px 36px rgba(0, 0, 0, 0.5));
   }
-  78% {
-    transform: translate(78vw, -220px) rotate(-5deg) scale(0.48);
-    opacity: 0.94;
+  72% {
+    transform: translate3d(70vw, -180px, -170px) rotateY(22deg) rotateX(7deg) rotateZ(-5deg) scale(0.56);
+    opacity: 0.92;
+    filter: brightness(1.1) drop-shadow(0 0 26px rgba(255, 236, 155, 0.42));
   }
-  92% {
-    transform: translate(98vw, -295px) rotate(-7deg) scale(0.24);
-    opacity: 0;
+  90% {
+    transform: translate3d(94vw, -268px, -310px) rotateY(32deg) rotateX(12deg) rotateZ(-7deg) scale(0.28);
+    opacity: 0.16;
+    filter: brightness(1.05) blur(1.2px) drop-shadow(0 0 18px rgba(255, 236, 155, 0.3));
   }
   100% {
-    transform: translate(104vw, -315px) rotate(-7deg) scale(0.18);
+    transform: translate3d(102vw, -295px, -360px) rotateY(34deg) rotateX(13deg) rotateZ(-8deg) scale(0.2);
     opacity: 0;
+    filter: blur(1.8px);
   }
 }
 
@@ -1769,34 +1778,34 @@ select.has-error {
     right: 18px;
   }
 
-  /* Keep Santa Sleigh + Reindeer prominent & soaring right across upper sky on phones! */
+  /* Keep Santa Sleigh + Reindeer soaring in 3D perspective across upper phone sky */
   .santa-car-runner {
-    width: 285px;
+    width: 290px;
     top: 14%;
-    animation-name: santaFlyAwayMobile;
+    animation-name: santaFly3DMobile;
     animation-duration: 12.5s;
   }
 
-  @keyframes santaFlyAwayMobile {
+  @keyframes santaFly3DMobile {
     0% {
-      transform: translate(-300px, 110px) rotate(-3deg) scale(0.98);
+      transform: translate3d(-310px, 115px, 60px) rotateY(-10deg) rotateZ(-3deg) scale(1.02);
       opacity: 0;
     }
-    10% { opacity: 1; }
-    50% {
-      transform: translate(26vw, -35px) rotate(-2deg) scale(0.84);
+    11% { opacity: 1; }
+    48% {
+      transform: translate3d(24vw, -30px, 0px) rotateY(4deg) rotateZ(-1.5deg) scale(0.86);
       opacity: 1;
     }
-    82% {
-      transform: translate(78vw, -145px) rotate(-5deg) scale(0.45);
-      opacity: 0.92;
+    80% {
+      transform: translate3d(76vw, -140px, -160px) rotateY(22deg) rotateX(6deg) rotateZ(-5deg) scale(0.46);
+      opacity: 0.9;
     }
     96% {
-      transform: translate(104vw, -195px) rotate(-7deg) scale(0.22);
+      transform: translate3d(104vw, -195px, -280px) rotateY(30deg) rotateX(10deg) rotateZ(-7deg) scale(0.22);
       opacity: 0;
     }
     100% {
-      transform: translate(110vw, -210px) rotate(-7deg) scale(0.16);
+      transform: translate3d(110vw, -210px, -310px) rotateY(32deg) rotateZ(-8deg) scale(0.16);
       opacity: 0;
     }
   }

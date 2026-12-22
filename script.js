@@ -853,7 +853,8 @@
       // Only emit when sleigh is actually visible inside the sky viewport
       if (opacity < 0.08 || sRect.width < 20) return;
 
-      // Minimal, delicate rear-end glitter dust (soft fade toward the tail)
+      // Minimal, depth-scaled rear-end glitter dust (shrinks & softens as sleigh flies into 3D distance)
+      const depth = Math.min(1.08, Math.max(0.32, sRect.width / 520));
       for (let i = 0; i < emitCount; i++) {
         const anchorX = sRect.left - hostRect.left + sRect.width * (0.04 + Math.random() * 0.13);
         const anchorY = sRect.top - hostRect.top + sRect.height * (0.72 + Math.random() * 0.21);
@@ -861,11 +862,11 @@
         particles.push({
           x: anchorX,
           y: anchorY,
-          vx: -0.9 - Math.random() * 1.45,
-          vy: 0.25 + Math.random() * 1.0,
+          vx: (-0.85 - Math.random() * 1.4) * depth,
+          vy: (0.22 + Math.random() * 0.95) * depth,
           life: 1,
           decay: 0.015 + Math.random() * 0.018,
-          size: isGlint ? 2.2 + Math.random() * 2.1 : 0.7 + Math.random() * 1.35,
+          size: (isGlint ? 2.1 + Math.random() * 2.0 : 0.7 + Math.random() * 1.3) * depth,
           isGlint,
           twinkle: Math.random() * Math.PI * 2,
           twinkleSpeed: 0.14 + Math.random() * 0.16,
