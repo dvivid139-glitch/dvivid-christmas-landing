@@ -650,8 +650,8 @@ code {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  opacity: 0.72;
-  filter: saturate(1.06) contrast(1.04);
+  opacity: 0.88;
+  filter: saturate(1.08) contrast(1.05);
   display: block;
 }
 
@@ -659,8 +659,8 @@ code {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(3, 9, 22, 0.72) 0%, rgba(3, 9, 22, 0.28) 48%, rgba(3, 9, 22, 0.56) 100%),
-    linear-gradient(180deg, rgba(2, 8, 22, 0.42) 0%, rgba(4, 13, 33, 0.14) 45%, rgba(4, 11, 26, 0.88) 100%);
+    linear-gradient(90deg, rgba(3, 9, 22, 0.62) 0%, rgba(3, 9, 22, 0.16) 48%, rgba(3, 9, 22, 0.46) 100%),
+    linear-gradient(180deg, rgba(2, 8, 22, 0.32) 0%, rgba(4, 13, 33, 0.08) 45%, rgba(4, 11, 26, 0.82) 100%);
 }
 
 .hero-sound-btn {

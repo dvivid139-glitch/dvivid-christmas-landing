@@ -934,23 +934,46 @@
     });
   }
 
-  // Full-bleed background 3D Santa video: safe muted autoplay + sound toggle + reduced-motion support
+  // Full-bleed background 3D Santa video: reliable autoplay across all browsers & devices + sound toggle
   function initHeroVideo() {
     const video = document.getElementById("hero-santa-video");
     const soundBtn = document.getElementById("video-sound-btn");
     if (!video) return;
 
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.removeAttribute("autoplay");
-      video.pause();
-      return;
-    }
+    // Set DOM properties explicitly so Chrome, Edge, Safari & iOS allow instant autoplay
+    video.defaultMuted = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
 
     const tryPlay = () => {
+      if (!video.paused) return;
       const p = video.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
+
     tryPlay();
+    video.addEventListener("loadeddata", tryPlay, { once: true });
+    video.addEventListener("canplay", tryPlay, { once: true });
+
+    // Resume smoothly if the browser paused it for Battery Saver / Low Power Mode until first gesture
+    const unlockPlay = () => {
+      tryPlay();
+      window.removeEventListener("pointerdown", unlockPlay);
+      window.removeEventListener("touchstart", unlockPlay);
+      window.removeEventListener("keydown", unlockPlay);
+    };
+    window.addEventListener("pointerdown", unlockPlay, { passive: true });
+    window.addEventListener("touchstart", unlockPlay, { passive: true });
+    window.addEventListener("keydown", unlockPlay, { passive: true });
+
+    // Resume when tab becomes visible again
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tryPlay();
+    });
 
     if (soundBtn) {
       const iconMuted = soundBtn.querySelector(".icon-muted");
@@ -960,7 +983,10 @@
       soundBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         video.muted = !video.muted;
-        if (!video.muted) tryPlay();
+        if (!video.muted) {
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
         if (iconMuted) iconMuted.hidden = !video.muted;
         if (iconSound) iconSound.hidden = video.muted;
         if (label) label.textContent = video.muted ? "Sound" : "Mute";
